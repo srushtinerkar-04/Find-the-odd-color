@@ -1,0 +1,193 @@
+body {
+  background: #0f172a;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 5px;
+  letter-spacing: 0.5px;
+}
+
+.game-container {
+  text-align: center;
+  padding: 30px 40px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 60px);
+  gap: 10px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.box {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: inset 0 0 0 rgba(0,0,0,0),
+              0 6px 12px rgba(0,0,0,0.4);
+}
+
+.box:hover {
+  transform: scale(1.07);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+}
+
+
+/* -------- Game Over Overlay -------- */
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 10;
+}
+
+.overlay.show {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Game Over Card */
+.game-over-card {
+  background: #020617;
+  padding: 30px 40px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+  transform: scale(0.7);
+  animation: popup 0.4s ease forwards;
+}
+
+.game-over-card h2 {
+  margin-bottom: 10px;
+}
+
+.game-over-card p {
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+/* Play Again Button */
+.game-over-card button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background: #38bdf8;
+  color: #020617;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.game-over-card button:hover {
+  background: #0ea5e9;
+}
+
+/* Animation */
+@keyframes popup {
+  to {
+    transform: scale(1);
+  }
+}
+
+.final-score {
+  font-size: 26px;
+  font-weight: bold;
+  color: #38bdf8;
+  margin-bottom: 15px;
+}
+
+.reason {
+  opacity: 0.85;
+  margin-bottom: 20px;
+}
+
+#score {
+  color: #38bdf8;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+#restartBtn {
+  margin-top: 20px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  color: #020617;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#restartBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.4);
+}
+
+/* ===== FULL SCREEN ANIMATED BACKGROUND ===== */
+
+.animated-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.animated-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.animated-bg span {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: rgba(56, 189, 248, 0.35);
+  border-radius: 3px;
+  filter: blur(1px);
+  animation: float linear infinite;
+}
+
+/* smooth diagonal motion */
+@keyframes float {
+  from {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  to {
+    transform: translateY(110vh) translateX(40px) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+
